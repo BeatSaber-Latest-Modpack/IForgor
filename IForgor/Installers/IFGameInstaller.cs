@@ -10,7 +10,6 @@ namespace IForgor.Installers
 			Container.Bind<SaberRecorder>().AsSingle();
 			Container.BindInterfacesAndSelfTo<NoteRecorder>().AsSingle();
 			Container.BindInterfacesTo<PauseUIManager>().AsSingle();
-			Container.Bind<UIGroup>().AsTransient();
 		}
 	}
 }
