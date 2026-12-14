@@ -50,7 +50,8 @@ namespace IForgor.UI
 			if (_pauseCanvasTransform == null)
 				_pauseCanvasTransform = Resources.FindObjectsOfTypeAll<PauseMenuManager>().FirstOrDefault().transform.Find("Wrapper").Find("MenuWrapper").Find("Canvas").transform;
 
-			Sprite spr_RoundRect10 = _pauseCanvasTransform.Find("MainBar").Find("LevelBarSimple").Find("BG").GetComponent<ImageView>().sprite;
+			Sprite spr_RoundRect10 = _pauseCanvasTransform.Find("MainBar/LevelBarSimple/BG")?.GetComponent<ImageView>()?.sprite
+				?? Resources.FindObjectsOfTypeAll<Sprite>().FirstOrDefault(s => s.name == "RoundRect10");
 
 			RectTransform uiContainer = new GameObject("IFUIContainer", typeof(RectTransform)).GetComponent<RectTransform>();
 			uiContainer.SetParent(_pauseCanvasTransform, false);
